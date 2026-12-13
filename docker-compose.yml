@@ -1,0 +1,29 @@
+services:
+  frontend:
+    build: .
+    container_name: my-frontend-container
+    ports: 
+      - "8080:80"
+    depends_on:
+      - backend
+  backend:
+    build: ./backend 
+    container_name: my-backend-container
+    environment:
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME}
+    ports: 
+      - "3000:3000"
+    depends_on: 
+      - db
+  db: 
+    image: postgres
+    container_name: postgres-db
+    environment: 
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports: 
+      - "5432:5432"
